@@ -12,6 +12,11 @@ func Click() {
 	robotgo.Click()
 }
 
+// KeyTap presses and releases a key. key must be a name from keys.LinuxKeyCodes.
+func KeyTap(key string) error {
+	return robotgo.KeyTap(key)
+}
+
 func CursorPos() (int, int) {
 	return robotgo.Location()
 }

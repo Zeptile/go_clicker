@@ -11,6 +11,8 @@ import (
 	"strings"
 
 	"github.com/go-vgo/robotgo"
+
+	"zeptile.com/go_clicker/internal/keys"
 )
 
 func IsWayland() bool {
@@ -26,6 +28,18 @@ func Click() {
 	} else {
 		robotgo.Click()
 	}
+}
+
+// KeyTap presses and releases a key. key must be a name from keys.LinuxKeyCodes.
+func KeyTap(key string) error {
+	if IsWayland() {
+		code, ok := keys.LinuxKeyCodes[key]
+		if !ok {
+			return fmt.Errorf("unknown key %q", key)
+		}
+		return exec.Command("ydotool", "key", fmt.Sprintf("%d:1", code), fmt.Sprintf("%d:0", code)).Run()
+	}
+	return robotgo.KeyTap(key)
 }
 
 func CursorPos() (int, int) {
